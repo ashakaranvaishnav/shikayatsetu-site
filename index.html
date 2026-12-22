@@ -131,6 +131,8 @@ body.hc .hotc{background:#fff;border-color:#000;--tone:#000}
 .cvhead .lead{margin:0 0 4px}
 .cvhead .sub{margin:0}
 .cat .ci{font-size:1.3rem;display:block;margin-bottom:4px}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
+.flinks a{color:var(--ink)}
 /* language switch */
 #langBtn{font-weight:700}
 html[data-lang="hi"] body{line-height:1.7}
@@ -277,7 +279,10 @@ html[data-lang="hi"] .safe li span[lang="hi"]{display:none}
       <div class="dbtn"><button type="button" id="rCancel">Cancel</button><button type="submit" class="cta" id="rSubmit">Submit report</button></div>
     </form>
   </dialog>
-<footer>&copy; 2026 ShikayatSetu.in. An independent project by Ashkaran Vaishnav. Not a government website. Each card shows the date its official address was last confirmed against government sources. Websites change, so always check the address in your browser.</footer>
+<footer>
+<nav class="flinks" id="footLinks" aria-label="Footer"><a href="/about.html" data-p="about">About</a><a href="/contact.html" data-p="contact">Contact</a><a href="/privacy.html" data-p="privacy">Privacy Policy</a></nav>
+<nav class="flinks" id="footCats" aria-label="Categories"><a href="/category/cybercrime.html" data-slug="cybercrime">Cybercrime and online fraud</a><a href="/category/police.html" data-slug="police">Police and FIR services</a><a href="/category/aadhaar-pan.html" data-slug="aadhaar-pan">Aadhaar and PAN</a><a href="/category/banking.html" data-slug="banking">Banking and finance</a><a href="/category/consumer.html" data-slug="consumer">Consumer rights</a><a href="/category/electricity.html" data-slug="electricity">Electricity and power</a><a href="/category/railways.html" data-slug="railways">Railways</a><a href="/category/transport.html" data-slug="transport">Transport and RTO</a><a href="/category/passport.html" data-slug="passport">Passport and visa</a><a href="/category/municipal.html" data-slug="municipal">Municipal and local body</a><a href="/category/telecom.html" data-slug="telecom">Telecom and internet</a><a href="/category/schemes.html" data-slug="schemes">Government schemes</a><a href="/category/other.html" data-slug="other">Other public services</a></nav>
+&copy; 2026 ShikayatSetu.in. An independent project by Ashkaran Vaishnav. Not a government website. Each card shows the date its official address was last confirmed against government sources. Websites change, so always check the address in your browser.</footer>
 
 <script>
 // ShikayatSetu.in: starter data. verified_on is empty until each link is checked against an official source.
@@ -1050,6 +1055,15 @@ window.HI = {
   /* ---------- language (English / Hindi) ---------- */
   var HI=window.HI||{ui:{},cat:{},level:{},scope:{},svc:{}};
   var lang="en";
+  HI.ui["About"]="परिचय";HI.ui["Contact"]="संपर्क";HI.ui["Privacy Policy"]="गोपनीयता नीति";
+  function footLinks(){
+    var b=lang==="hi"?"/hi":"";
+    Array.prototype.forEach.call(document.querySelectorAll("#footLinks a"),function(a){a.href=b+"/"+a.getAttribute("data-p")+".html"});
+    Array.prototype.forEach.call(document.querySelectorAll("#footCats a"),function(a){
+      var c=cats.filter(function(x){return x.slug===a.getAttribute("data-slug")})[0];
+      if(c){a.textContent=cn(c);a.href=b+"/category/"+c.slug+".html"}
+    });
+  }
   function T(s){
     if(lang!=="hi")return s;
     var v=HI.ui[s];
@@ -1073,7 +1087,7 @@ window.HI = {
     try{if(/^hi\b/i.test(navigator.language||""))return "hi"}catch(e){}
     return "en";
   }
-  var DYN="#results,#popularList,#cvResults,#cats,#chips,#hotList,#sugg,#cvTitle,#cvDesc,#cvCount,#resTitle,#resCount,#reportStatus,#langBtn";
+  var DYN="#footCats,#results,#popularList,#cvResults,#cats,#chips,#hotList,#sugg,#cvTitle,#cvDesc,#cvCount,#resTitle,#resCount,#reportStatus,#langBtn";
   var textOrig=new Map(),attrOrig=new Map();
   function xlateStatic(){
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,nodes=[];
@@ -1119,7 +1133,7 @@ window.HI = {
       b.setAttribute("aria-label",l==="hi"?"Switch to English":"हिन्दी में देखें");
     }
     if(save){try{localStorage.setItem("ss_lang",l)}catch(e){}}
-    xlateStatic();
+    xlateStatic();footLinks();
     renderChips();render();renderPopular();renderHot();
     if(!$("catView").hidden){
       var c=cats.filter(function(x){return x.slug===activeCat})[0];

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us - ShikayatSetu.in</title>
+<meta name="description" content="Contact ShikayatSetu.in to report a broken or wrong link, suggest a portal, or ask a question.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://shikayatsetu.in/contact.html">
+<link rel="alternate" hreflang="en" href="https://shikayatsetu.in/contact.html">
+<link rel="alternate" hreflang="hi" href="https://shikayatsetu.in/hi/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://shikayatsetu.in/contact.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%23c2410c%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<div class="notice">ShikayatSetu.in is an independent directory. It is not a government website.</div>
+<header>
+  <a class="logo" href="/?lang=en" style="text-decoration:none;color:inherit"><svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" style="flex:none"><rect width="64" height="64" rx="14" fill="#c2410c"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 40 Q32 14 54 40"/><path d="M8 42H56"/><path d="M21 31V42M32 27V42M43 31V42" stroke-width="3"/></g></svg><span>Shikayat<b>Setu</b>.in</span></a>
+  <div class="tag">One place to find official government complaint portals</div>
+  <nav aria-label="Main">
+    <a href="/?lang=en">Home</a>
+    <a href="/?lang=en#categories">Categories</a>
+    <a href="/about.html">About</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/privacy.html">Privacy Policy</a>
+  </nav>
+  <div class="tools"><a class="langlink" lang="hi" hreflang="hi" href="/hi/contact.html" aria-label="हिन्दी में देखें">हिन्दी</a></div>
+</header>
+<main>
+<p class="crumbs"><a href="/?lang=en">Home</a> / Contact us</p>
+<article class="prose">
+<h1>Contact us</h1>
+<p>Use this form to report a broken or wrong link, suggest an official portal we should check, send a correction, or ask a question.</p>
+<p class="meta">We cannot file or follow up your individual complaint. Please use the official portal for that. Do not write OTPs, passwords, Aadhaar numbers, phone numbers or card details here.</p>
+<form class="cform" id="cf">
+  <label for="cn">Your name (optional)</label>
+  <input id="cn" maxlength="120" autocomplete="name">
+  <label for="ce">Your email (optional, needed if you want a reply)</label>
+  <input id="ce" type="email" maxlength="160" autocomplete="email">
+  <label for="cm">Message</label>
+  <textarea id="cm" rows="6" maxlength="1500" required></textarea>
+  <input type="checkbox" id="cb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <button type="submit" class="cta" id="cs_btn">Send message</button>
+  <p id="cs" role="status"></p>
+</form>
+</article>
+<script>
+(function(){
+  var KEY="686fff0e-5ce4-49d5-8f2f-e71450c5ffca",MSG={"sending": "Sending...", "ok": "Thank you. Your message was sent.", "fail": "Sorry, the message could not be sent. Please try again later.", "net": "Sorry, the message could not be sent. Please check your internet connection and try again."},PRE="Link problem: ";
+  var f=document.getElementById("cf"),st=document.getElementById("cs"),btn=document.getElementById("cs_btn");
+  try{var q=new URLSearchParams(location.search),s=q.get("s"),u=q.get("u");
+    if(s)document.getElementById("cm").value=PRE+s+(u?"\n"+u:"")+"\n"}catch(e){}
+  f.addEventListener("submit",function(ev){
+    ev.preventDefault();btn.disabled=true;st.textContent=MSG.sending;
+    fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({access_key:KEY,subject:"ShikayatSetu contact: "+(document.getElementById("cn").value||"visitor"),from_name:"ShikayatSetu.in",
+        name:document.getElementById("cn").value,email:document.getElementById("ce").value,message:document.getElementById("cm").value,botcheck:document.getElementById("cb").checked})})
+    .then(function(r){return r.json()})
+    .then(function(d){if(d&&d.success){st.textContent=MSG.ok;f.reset()}else{st.textContent=MSG.fail}})
+    .catch(function(){st.textContent=MSG.net})
+    .then(function(){btn.disabled=false});
+  });
+})();
+</script>
+</main>
+<footer>
+  <nav class="flinks" aria-label="Footer"><a href="/?lang=en">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy Policy</a></nav>
+  <div>© 2026 ShikayatSetu.in. An independent project by Ashkaran Vaishnav. Not a government website. Websites change, so always check the address in your browser.</div>
+</footer>
+</body>
+</html>
