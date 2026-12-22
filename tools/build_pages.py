@@ -7,14 +7,14 @@ Needs: Python 3 and Node.js (Node is only used to read the data block in index.h
 Output: site.css, privacy/contact/about pages, one page per category (English in the
 root, Hindi under /hi/), sitemap.xml and robots.txt.
 
-LAUNCH SWITCH: INDEXABLE = False keeps every generated page hidden from Google
+LAUNCH SWITCH: INDEXABLE = True keeps every generated page hidden from Google
 (noindex), matching index.html. When you are ready to go public, remove the noindex tag
 from index.html, set INDEXABLE = True below, and run this script again.
 """
 import html, json, os, re, subprocess, sys
 from urllib.parse import quote
 
-INDEXABLE = False
+INDEXABLE = True
 SITE = "https://shikayatsetu.in"
 UPDATED_EN = "22 December 2026"
 UPDATED_HI = "22 दिसंबर 2026"

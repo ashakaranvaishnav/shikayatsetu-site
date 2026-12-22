@@ -118,6 +118,8 @@ body.hc .hotc{background:#fff;border-color:#000;--tone:#000}
 .cvhead .lead{margin:0 0 4px}
 .cvhead .sub{margin:0}
 .cat .ci{font-size:1.3rem;display:block;margin-bottom:4px}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
+.flinks a{color:var(--ink)}
 /* language switch */
 #langBtn{font-weight:700}
 html[data-lang="hi"] body{line-height:1.7}
