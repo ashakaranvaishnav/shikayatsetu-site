@@ -66,6 +66,10 @@ EXTRA = """
 .safe2{margin:28px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 html[lang="hi"] body{line-height:1.7}
 .tools{margin-left:auto;width:auto}
+main .prose h2{font-size:1.2rem!important;margin:28px 0 6px!important}
+main .prose h2::before{display:none!important}
+.tools .langlink{background:var(--accent);color:#fff;border-color:var(--accent);padding:7px 16px;font-size:.95rem}
+.tools .langlink:hover{background:var(--accent-d)}
 """
 
 # ---------- chrome text ----------

@@ -133,6 +133,73 @@ body.hc .hotc{background:#fff;border-color:#000;--tone:#000}
 .cat .ci{font-size:1.3rem;display:block;margin-bottom:4px}
 .flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px}
 .flinks a{color:var(--ink)}
+
+/* ===== visual refresh ===== */
+body{font-size:1.0625rem}
+.notice{font-size:.85rem;padding:6px 14px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:14px;padding-bottom:4px}
+.logo{order:1}
+.tag,.reportbtn{display:none}
+.tools{order:2;margin-left:auto;width:auto;gap:8px;flex-wrap:nowrap;align-items:center}
+.tools #langBtn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;padding:7px 16px;font-size:.95rem}
+.tools #langBtn:hover{background:var(--accent-d)}
+nav{order:3;width:100%;margin-left:0;display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:6px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:.92rem;border-bottom:1px solid var(--line)}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:560px){
+  .tools{gap:4px}
+  .tools #contrast{font-size:0;padding:0;width:34px;height:34px;display:grid;place-items:center}
+  .tools #contrast::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+  .step span{display:none}
+  .step button{padding:3px 7px}
+  .tools #langBtn{padding:6px 10px;font-size:.9rem}
+  .logo{font-size:1.05rem;gap:6px}
+  .logo svg{width:26px;height:26px}
+  .search{flex-direction:column;gap:10px;box-shadow:none}
+  .search input{box-shadow:0 6px 18px rgba(194,65,12,.14);border-radius:12px}
+  .search button{padding:14px;min-height:52px;border-radius:12px}
+}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:10px;padding:clamp(20px,4vw,40px);border-radius:22px;border:1px solid #f1d3b6;background:linear-gradient(135deg,#fff4e8 0%,#ffe6cf 100%);position:relative;overflow:hidden}
+.hero>*{min-width:0;position:relative;z-index:1}
+.hero::after{content:"";position:absolute;right:-30px;bottom:-40px;width:340px;height:340px;opacity:.55;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c2410c' stroke-opacity='.16' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 44Q32 8 60 44'/%3E%3Cpath d='M12 44Q32 18 52 44'/%3E%3Cpath d='M2 46H62'/%3E%3Cpath d='M16 32V46M24 26V46M32 22V46M40 26V46M48 32V46' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+@media (prefers-color-scheme:dark){.hero{border-color:#4a3828;background:linear-gradient(135deg,#2b2019 0%,#35261a 100%)}}
+body.hc .hero{background:#fff;border-color:#000}
+body.hc .hero::after{display:none}
+h1{font-size:clamp(1.9rem,5.2vw,3.1rem);max-width:18ch;margin-top:6px}
+.lead{font-size:1.05rem;max-width:56ch;color:var(--ink);opacity:.82}
+.search{max-width:680px;box-shadow:0 8px 24px rgba(194,65,12,.14);border-radius:14px}
+.search input{padding:17px 18px;font-size:1.05rem;border:2px solid #efc7a3;min-width:0;width:100%}
+.search button{padding:0 28px;font-size:1rem}
+.chip{padding:8px 14px;background:rgba(255,255,255,.85)}
+@media (prefers-color-scheme:dark){.chip{background:var(--card)}}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:16px 0 0;padding:0;font-size:.92rem;font-weight:600}
+.trust li::before{content:"\2713";color:#15803d;font-weight:800;margin-right:6px}
+.how{background:rgba(255,255,255,.65);border:1px solid rgba(194,65,12,.15)}
+@media (prefers-color-scheme:dark){.how{background:rgba(0,0,0,.25)}}
+.how h2{margin:0 0 10px;font-size:1rem}
+@media (min-width:760px){.how ol{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media (max-width:700px){.how small{display:none}.how ol{gap:10px}.how li{align-items:center}.how{padding:14px 16px}}
+/* section headings */
+main h2:not(.how h2):not(.disc h2):not(.panel h2){font-size:1.5rem;margin-top:48px}
+main h2:not(.how h2):not(.disc h2):not(.panel h2)::before{content:"";display:inline-block;width:6px;height:1.05em;background:var(--accent);border-radius:3px;margin-right:10px;vertical-align:-.15em}
+/* helplines */
+.hot{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.hot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.hotc{padding:12px;gap:8px}.hotc svg{display:none}.hotc strong{font-size:1.5rem}.hotc small{display:none}.hotc .lab{font-size:.82rem}}
+/* categories */
+.cats{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+@media (max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{padding:12px}.cat small{font-size:.8rem}}
+.cat{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .15s,box-shadow .15s,border-color .15s}
+.cat:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.09);border-color:var(--accent)}
+.cat .ci{width:46px;height:46px;border-radius:12px;background:var(--note);display:grid;place-items:center;font-size:1.5rem;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){.cat{transition:none}.cat:hover{transform:none}}
+/* portal cards */
+.svc{border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:box-shadow .15s,border-color .15s}
+.svc:hover{box-shadow:0 10px 22px rgba(0,0,0,.08);border-color:var(--accent)}
+.go{min-height:46px;display:flex;align-items:center;justify-content:center;border-radius:10px}
+.panel{border-radius:14px}
 /* language switch */
 #langBtn{font-weight:700}
 html[data-lang="hi"] body{line-height:1.7}
@@ -172,6 +239,7 @@ html[data-lang="hi"] .safe li span[lang="hi"]{display:none}
   </form>
   <div class="sugg" id="sugg" hidden></div>
   <div class="chips" id="chips"></div>
+  <ul class="trust"><li>Official links only</li><li>No fees, no sign-up</li><li>Hindi and English</li></ul>
   </div>
   <aside class="how" aria-labelledby="hw">
     <h2 id="hw">How it works</h2>
@@ -1055,7 +1123,7 @@ window.HI = {
   /* ---------- language (English / Hindi) ---------- */
   var HI=window.HI||{ui:{},cat:{},level:{},scope:{},svc:{}};
   var lang="en";
-  HI.ui["About"]="परिचय";HI.ui["Contact"]="संपर्क";HI.ui["Privacy Policy"]="गोपनीयता नीति";
+  HI.ui["Official links only"]="सिर्फ़ आधिकारिक लिंक";HI.ui["No fees, no sign-up"]="कोई शुल्क नहीं, साइन-अप नहीं";HI.ui["Hindi and English"]="हिन्दी और अंग्रेज़ी";HI.ui["About"]="परिचय";HI.ui["Contact"]="संपर्क";HI.ui["Privacy Policy"]="गोपनीयता नीति";
   function footLinks(){
     var b=lang==="hi"?"/hi":"";
     Array.prototype.forEach.call(document.querySelectorAll("#footLinks a"),function(a){a.href=b+"/"+a.getAttribute("data-p")+".html"});
