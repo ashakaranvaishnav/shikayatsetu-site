@@ -244,7 +244,7 @@ html[data-lang="hi"] .safe li span[lang="hi"]{display:none}
   <aside class="how" aria-labelledby="hw">
     <h2 id="hw">How it works</h2>
     <ol>
-      <li><span class="n">1</span><div><strong>Search or select a category</strong><small>Type your problem or pick from 13 categories.</small></div></li>
+      <li><span class="n">1</span><div><strong>Search or select a category</strong><small>Type your problem or pick from 14 categories.</small></div></li>
       <li><span class="n">2</span><div><strong>Check the official address</strong><small>Each card shows the portal's official website address. Make sure it matches your browser.</small></div></li>
       <li><span class="n">3</span><div><strong>Open the official portal</strong><small>File your complaint directly on the government website.</small></div></li>
     </ol>
@@ -367,6 +367,7 @@ window.CATEGORIES = [
   { slug: "municipal", name: "Municipal and local body", desc: "Garbage, potholes, street lights, water supply" },
   { slug: "telecom", name: "Telecom and internet", desc: "Spam calls, SIM issues, lost phone, broadband" },
   { slug: "schemes", name: "Government schemes", desc: "CPGRAMS, pensions, ration, farmer and health schemes" },
+  { slug: "local-officials", name: "Local officials (Rajasthan)", desc: "Sarpanch, ward member, municipal staff, bribe demand, district office" },
   { slug: "other", name: "Other public services", desc: "EPFO, income tax, GST, post office, commissions" }
 ];
 
@@ -544,7 +545,13 @@ window.SERVICES = [
   {"name": "Voters' Service Portal and Voter Helpline 1950", "category": "other", "department": "Election Commission of India", "level": "Constitutional body", "scope": "All India", "desc": "Register election and voter related complaints and track your applications. You can also call the National Voter Helpline 1950 or use the 'Book-a-call with BLO' facility. Email: complaints@eci.gov.in.", "url": "https://voters.eci.gov.in/", "domain": "voters.eci.gov.in", "tags": ["voter id", "epic", "election", "voter list", "polling booth", "electoral roll", "1950", "blo"], "verified_on": "2026-12-18"},
   {"name": "NHRC: file a human rights complaint", "category": "other", "department": "National Human Rights Commission", "level": "Statutory body", "scope": "All India", "desc": "NHRC's page on filing a human rights complaint online. Complaints can also be sent by post, and the toll-free number is 14433. The page lists the types of complaints that are not ordinarily entertained.", "url": "https://nhrc.nic.in/how-to-file-an-online-complaint", "domain": "nhrc.nic.in", "tags": ["human rights", "nhrc", "police excess", "custodial", "discrimination", "14433"], "verified_on": "2026-12-18"},
   {"name": "National Commission for Women: complaints", "category": "other", "department": "National Commission for Women", "level": "Statutory body", "scope": "All India", "desc": "Register complaints about violations of women's rights, such as harassment and domestic violence, on the NCW portal. The 24x7 NCW Women Helpline is 14490. In an emergency, call 112.", "url": "https://ncwapps.nic.in/", "domain": "ncwapps.nic.in", "tags": ["women", "harassment", "domestic violence", "dowry", "ncw", "14490", "mahila"], "verified_on": "2026-12-18"},
-  {"name": "NCPCR: child rights complaints", "category": "other", "department": "National Commission for Protection of Child Rights", "level": "Statutory body", "scope": "All India", "desc": "NCPCR page to lodge child rights complaints. It has separate options for child sexual abuse (POCSO e-Box) and for other child rights complaints (e-Baal Nidan). If a child is in danger, call Childline 1098 or the emergency number 112.", "url": "https://ncpcr.gov.in/public/lodge-complaints", "domain": "ncpcr.gov.in", "tags": ["child rights", "child labour", "pocso", "school", "ncpcr", "childline", "1098", "bachcha"], "verified_on": "2026-12-18"}
+  {"name": "NCPCR: child rights complaints", "category": "other", "department": "National Commission for Protection of Child Rights", "level": "Statutory body", "scope": "All India", "desc": "NCPCR page to lodge child rights complaints. It has separate options for child sexual abuse (POCSO e-Box) and for other child rights complaints (e-Baal Nidan). If a child is in danger, call Childline 1098 or the emergency number 112.", "url": "https://ncpcr.gov.in/public/lodge-complaints", "domain": "ncpcr.gov.in", "tags": ["child rights", "child labour", "pocso", "school", "ncpcr", "childline", "1098", "bachcha"], "verified_on": "2026-12-18"},
+  { popular: true, name: "Rajasthan Sampark (CM Helpline 181)", category: "local-officials", department: "Government of Rajasthan", level: "State government", scope: "Rajasthan",
+    desc: "Rajasthan government's grievance system. Use it when a sarpanch, gram panchayat, ward member, municipal staff or district office is not doing their work. You can also call 181.",
+    url: "https://sampark.rajasthan.gov.in/", domain: "sampark.rajasthan.gov.in", tags: ["sarpanch", "ward member", "panchayat", "nagarpalika", "collector", "181", "rajasthan"], verified_on: "" },
+  { popular: true, name: "Anti Corruption Bureau Rajasthan (bribe demand, helpline 1064)", category: "local-officials", department: "Anti Corruption Bureau, Rajasthan", level: "State government", scope: "Rajasthan",
+    desc: "Report a government employee or official who asks for a bribe. Helpline 1064.",
+    url: "https://acb.rajasthan.gov.in/", domain: "acb.rajasthan.gov.in", tags: ["bribe", "rishwat", "corruption", "sarpanch", "official", "1064", "rajasthan"], verified_on: "" },
 ];
 
 // Helpline numbers. Each was checked on the date below against government sources. Edit here to change the row on the site.
@@ -584,7 +591,7 @@ window.HI = {
   "Search": "खोजें",
   "How it works": "यह कैसे काम करता है",
   "Search or select a category": "खोजें या श्रेणी चुनें",
-  "Type your problem or pick from 13 categories.": "अपनी समस्या लिखें या 13 श्रेणियों में से चुनें।",
+  "Type your problem or pick from 14 categories.": "अपनी समस्या लिखें या 14 श्रेणियों में से चुनें।",
   "Check the official address": "आधिकारिक पता जांचें",
   "Each card shows the portal's official website address. Make sure it matches your browser.": "हर कार्ड पर पोर्टल की आधिकारिक वेबसाइट का पता दिया होता है। जांच लें कि वह आपके ब्राउज़र के पते से मेल खाता है।",
   "Open the official portal": "आधिकारिक पोर्टल खोलें",
@@ -716,6 +723,10 @@ window.HI = {
    "n": "सरकारी योजनाएं",
    "d": "सीपीग्राम्स, पेंशन, राशन, किसान और स्वास्थ्य योजनाएं"
   },
+  "local-officials": {
+   "n": "स्थानीय अधिकारी (राजस्थान)",
+   "d": "सरपंच, वार्ड सदस्य, नगरपालिका कर्मचारी, रिश्वत की मांग, ज़िला कार्यालय"
+  },
   "other": {
    "n": "अन्य सार्वजनिक सेवाएं",
    "d": "ईपीएफओ, आयकर, जीएसटी, डाकघर, आयोग"
@@ -794,6 +805,16 @@ window.HI = {
    "n": "सेबी स्कोर्स (SEBI SCORES)",
    "dep": "भारतीय प्रतिभूति और विनिमय बोर्ड",
    "d": "सूचीबद्ध कंपनियों, ब्रोकरों, म्यूचुअल फंड और अन्य बाज़ार मध्यस्थों के खिलाफ़ शिकायतें।"
+  },
+  "Rajasthan Sampark (CM Helpline 181)": {
+   "n": "राजस्थान संपर्क (सीएम हेल्पलाइन 181)",
+   "dep": "राजस्थान सरकार",
+   "d": "राजस्थान सरकार की शिकायत प्रणाली। सरपंच, ग्राम पंचायत, वार्ड सदस्य, नगरपालिका कर्मचारी या ज़िला कार्यालय काम न करे तो यहाँ शिकायत करें। आप 181 पर कॉल भी कर सकते हैं।"
+  },
+  "Anti Corruption Bureau Rajasthan (bribe demand, helpline 1064)": {
+   "n": "भ्रष्टाचार निरोधक ब्यूरो राजस्थान (रिश्वत की मांग, हेल्पलाइन 1064)",
+   "dep": "भ्रष्टाचार निरोधक ब्यूरो, राजस्थान",
+   "d": "रिश्वत मांगने वाले सरकारी कर्मचारी या अधिकारी की शिकायत करें। हेल्पलाइन 1064।"
   },
   "CPGRAMS": {
    "n": "सीपीग्राम्स (CPGRAMS)",
@@ -1115,7 +1136,7 @@ window.HI = {
 </script>
 <script>
 (function(){
-  var ICON={"cybercrime":"\uD83D\uDEE1\uFE0F","police":"\uD83D\uDE93","aadhaar-pan":"\uD83E\uDEAA","banking":"\uD83C\uDFE6","consumer":"\uD83D\uDECD\uFE0F","electricity":"\u26A1","railways":"\uD83D\uDE86","transport":"\uD83D\uDE97","passport":"\uD83D\uDCD8","municipal":"\uD83C\uDFE2","telecom":"\uD83D\uDCF6","schemes":"\uD83C\uDFC5","other":"\u2753"};
+  var ICON={"cybercrime":"\uD83D\uDEE1\uFE0F","police":"\uD83D\uDE93","aadhaar-pan":"\uD83E\uDEAA","banking":"\uD83C\uDFE6","consumer":"\uD83D\uDECD\uFE0F","electricity":"\u26A1","railways":"\uD83D\uDE86","transport":"\uD83D\uDE97","passport":"\uD83D\uDCD8","municipal":"\uD83C\uDFE2","local-officials":"\uD83C\uDFDB\uFE0F","telecom":"\uD83D\uDCF6","schemes":"\uD83C\uDFC5","other":"\u2753"};
   var HOME_EN=document.title;
   var cats=window.CATEGORIES, svcs=window.SERVICES, activeCat="", query="";
   var $=function(id){return document.getElementById(id)};
